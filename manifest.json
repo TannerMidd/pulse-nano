@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "name": "pulse-nano",
+  "version": "0.2.0",
+  "backbone": "tools/pulse-nano/data/backbone-68m",
+  "quantization": "dynamic-int8-backbone-fp32-heads",
+  "parityCosine": 0.99614,
+  "files": {
+    "backbone.int8.onnx": {
+      "bytes": 106687141,
+      "sha256": "37c0af445f13e64a8f2afca1fa77725f6e33ba33a8678e0cf0fdac6fe3739d02"
+    },
+    "heads.fp32.bin": {
+      "bytes": 12681288,
+      "sha256": "10ba24be75ef90675a0a28af4636fc3e22983ccd37e23f611dbc66e54468a1c0"
+    },
+    "heads.json": {
+      "bytes": 6917,
+      "sha256": "19f3e0eb3e140359687bd84765af2168a038a6c58f8378836ff62c5381551877"
+    },
+    "tokenizer.json": {
+      "bytes": 3583228,
+      "sha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30"
+    },
+    "tokenizer_config.json": {
+      "bytes": 379,
+      "sha256": "5926e6ec4294f80294bd98d9176defa9fbae7f140525d06a1da987488e74a973"
+    }
+  }
+}

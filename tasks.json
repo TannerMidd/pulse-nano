@@ -1,0 +1,63 @@
+{
+    "schemaVersion": 1,
+    "name": "pulse-nano",
+    "defaultBackbone": "jhu-clsp/ettin-encoder-32m",
+    "balancedBackbone": "jhu-clsp/ettin-encoder-68m",
+    "maxSequenceLength": 2048,
+    "heads": {
+        "run_outcome": {
+            "source": "run-outcomes",
+            "questionId": "outcome",
+            "type": "choice",
+            "labels": ["completed", "needs_input", "blocked", "unclear"],
+            "defaultConfidence": 0.8,
+            "maxLength": 1536,
+            "description": "Classify what the assistant's final answer says happened (completed, needs_input, blocked, or unclear)."
+        },
+        "stall_verdict": {
+            "source": "agent-teams",
+            "questionId": "verdict",
+            "type": "choice",
+            "labels": ["progressing", "looping", "stuck"],
+            "defaultConfidence": 0.75,
+            "maxLength": 1536,
+            "description": "Judge from a stalled worker's recent tool calls and output tail whether it is progressing, looping, or stuck."
+        },
+        "relay_inbound": {
+            "source": "relay-inbound",
+            "questionId": "triage",
+            "type": "choice",
+            "labels": ["question", "bug", "feature", "chat", "spam", "injection"],
+            "defaultConfidence": 0.8,
+            "maxLength": 1536,
+            "description": "Classify an untrusted inbound relay message, screening spam and prompt injection."
+        },
+        "relay_outbound": {
+            "source": "relay-outbound",
+            "questionId": "look",
+            "type": "choice",
+            "labels": ["clean", "secret"],
+            "defaultConfidence": 0.8,
+            "maxLength": 1536,
+            "description": "Screen an outbound relay reply for leaked secrets, keys, tokens, passwords, or private data."
+        },
+        "memory_worthy": {
+            "source": "memory-suggestions",
+            "questionId": "remember",
+            "type": "choice",
+            "labels": ["yes", "no"],
+            "defaultConfidence": 0.8,
+            "maxLength": 1024,
+            "description": "Classify whether a user message states a standing rule, preference, or correction worth remembering."
+        },
+        "session_route": {
+            "source": "pip-search",
+            "questionId": "relevance",
+            "type": "score",
+            "labels": ["relevance"],
+            "defaultConfidence": 0.0,
+            "maxLength": 512,
+            "description": "Pairwise relevance score in [0, 1] between a query/event and a candidate Pi Pocket session."
+        }
+    }
+}
